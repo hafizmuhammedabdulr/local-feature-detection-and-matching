@@ -1,0 +1,309 @@
+<html>
+<head>
+<title>Computer Vision Project</title>
+<link href="https://fonts.googleapis.com/css?family=Nunito:300|Crimson+Text|Droid+Sans+Mono" rel='stylesheet' type='text/css'>
+<link rel="stylesheet" title="Default" href="styles/github.css">
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/1.3.2/jquery.min.js"></script>  
+
+<link rel="stylesheet" href="highlighting/styles/default.css">
+<script src="highlighting/highlight.pack.js"></script>
+
+<style type="text/css">
+body {
+	margin: 0px;
+	width: 100%;
+	font-family: 'Crimson Text', serif;
+	font-size: 20px;
+	background: #fcfcfc;
+}
+h1 {
+	font-family: 'Nunito', sans-serif;
+	font-weight: normal;
+	font-size: 28px;
+	margin: 25px 0px 0px 0px;
+	text-transform: lowercase;
+
+}
+
+h2 {
+	font-family: 'Nunito', sans-serif;
+	font-weight: normal;
+	font-size: 32px;
+	margin: 15px 0px 35px 0px;
+	color: #333;	
+	word-spacing: 3px;
+}
+
+h3 {
+	font-family: 'Nunito', sans-serif;
+	font-weight: normal;
+	font-size: 26px;
+	margin: 10px 0px 10px 0px;
+	color: #333;
+	word-spacing: 2px;
+}
+h4 {
+	font-family: 'Nunito', sans-serif;
+	font-weight: normal;
+	font-size: 22px;
+	margin: 10px 0px 10px 0px;
+	color: #333;
+	word-spacing: 2px;
+}
+
+h5 {
+	font-family: 'Nunito', sans-serif;
+	font-weight: normal;
+	font-size: 18px;
+	margin: 10px 0px 10px 0px;
+	color: #111;
+	word-spacing: 2px;
+}
+
+p, li {
+	color: #444;
+}
+
+a {
+	color: #DE3737;
+}
+
+.container {
+	margin: 0px auto 0px auto;
+	width: 960px;
+}
+
+#header {
+	background: #333;
+	width: 100%;
+}
+
+#headersub {
+	color: #ccc;
+	width: 960px;
+	margin: 0px auto 0px auto;
+	padding: 20px 0px 20px 0px;
+}
+
+.chart {
+	width: 480px;
+}
+.lol {
+	font-size: 16px;
+	color: #888;
+	font-style: italic;
+}
+.sep {
+	height: 1px;
+	width: 100%;
+	background: #999;
+	margin: 20px 0px 20px 0px;
+}
+.footer{
+	font-size: 16px;
+}
+.latex {
+	width: 100%;
+}
+
+.latex img {
+	display: block;
+	margin: 0px auto 0px auto;
+}
+
+pre {
+	font-family: 'Droid Sans Mono';
+	font-size: 14px;
+}
+
+td img {
+  vertical-align: middle;
+}
+
+#contents a {
+}
+</style>
+<script type="text/javascript">
+    hljs.initHighlightingOnLoad();
+</script>
+</head>
+<body>
+<div id="header">
+  <div id="headersub">
+    <h1><span style="color: #DE3737">Hafiz Muhammad Abdul Rehman</span></h1>
+  </div>
+</div>
+
+<div class="container">
+
+<h2>Project 2: Local Feature Matching</h2>
+
+<p>
+This project implements a simplified SIFT-style local feature matching pipeline.
+The system detects interest points using the Harris corner detector with adaptive
+non-maximal suppression (ANMS), describes each interest point using a 128-dimensional
+SIFT-like descriptor, and matches features using the nearest-neighbor distance ratio.
+</p>
+
+<h3>1. Harris Corner Detection and ANMS</h3>
+
+<p>
+Image gradients were computed in the horizontal and vertical directions using Sobel
+filters. The gradient products were smoothed with a Gaussian filter and used to compute
+the Harris corner response. Weak responses and points too close to the image boundary
+were removed.
+</p>
+
+<p>
+Adaptive non-maximal suppression was then used to retain strong interest points that
+were also spatially well distributed. For each candidate point, a suppression radius
+was determined using stronger neighboring points, and the points with the largest
+suppression radii were retained.
+</p>
+
+<h3>2. SIFT-like Feature Descriptor</h3>
+
+<p>
+For each interest point, gradient magnitude and orientation were calculated in a local
+image region. The region was divided into a 4 by 4 spatial grid and each cell used an
+8-bin orientation histogram, producing a 128-dimensional descriptor.
+</p>
+
+<p>
+The descriptor was normalized, large values were clipped, normalized again, and then
+square-root normalized to reduce the influence of very strong gradient responses.
+</p>
+
+<h3>3. Feature Matching</h3>
+
+<p>
+Descriptors from the first image were compared with descriptors from the second image
+using Euclidean distance. The closest and second-closest descriptors were used to compute
+the nearest-neighbor distance ratio. Matches were ranked by confidence so that the most
+reliable correspondences were evaluated first.
+</p>
+
+<h2>Results</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Image Pair</th>
+    <th>Baseline Accuracy</th>
+    <th>Final Accuracy</th>
+  </tr>
+  <tr>
+    <td>Notre Dame</td>
+    <td>97%</td>
+    <td><b>99%</b></td>
+  </tr>
+  <tr>
+    <td>Mount Rushmore</td>
+    <td>94%</td>
+    <td><b>94%</b></td>
+  </tr>
+  <tr>
+    <td>Episcopal Gaudi</td>
+    <td>15%</td>
+    <td><b>15%</b></td>
+  </tr>
+</table>
+
+<h3>Notre Dame</h3>
+<p>
+The system achieved 99% accuracy among the 100 most confident matches on the
+Notre Dame image pair.
+</p>
+<img src="images/notre_dame_eval.jpg" width="900" alt="Notre Dame evaluation">
+
+<h3>Mount Rushmore</h3>
+<p>
+The system achieved 94% accuracy among the 100 most confident matches on the
+Mount Rushmore image pair.
+</p>
+<img src="images/rushmore_eval.jpg" width="900" alt="Mount Rushmore evaluation">
+
+<h3>Episcopal Gaudi</h3>
+<p>
+The Episcopal Gaudi pair was substantially more difficult because of the larger
+viewpoint and appearance differences between the two images. The system achieved
+15% accuracy among the 100 most confident matches.
+</p>
+<img src="images/gaudi_eval.jpg" width="900" alt="Episcopal Gaudi evaluation">
+
+<h2>Extra Credit: Spatial / Geometric Verification</h2>
+
+<p>
+As an extra-credit extension, I added a geometric verification stage after the
+initial descriptor matching. Candidate correspondences were used in a RANSAC-style
+procedure to estimate an affine transformation between the two images. Matches that
+were more geometrically consistent with the estimated transformation received
+additional confidence.
+</p>
+
+<p>
+I tested several weights for combining descriptor confidence with geometric confidence.
+The purpose of this experiment was to determine how strongly geometry should influence
+the final match ranking.
+</p>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <tr>
+    <th>Method / Geometric Weight</th>
+    <th>Notre Dame</th>
+    <th>Mount Rushmore</th>
+    <th>Episcopal Gaudi</th>
+  </tr>
+  <tr>
+    <td>Baseline</td>
+    <td>97%</td>
+    <td>94%</td>
+    <td>15%</td>
+  </tr>
+  <tr>
+    <td>0.5</td>
+    <td>100%</td>
+    <td>93%</td>
+    <td>13%</td>
+  </tr>
+  <tr>
+    <td>0.2</td>
+    <td>100%</td>
+    <td>93%</td>
+    <td>15%</td>
+  </tr>
+  <tr>
+    <td><b>0.1</b></td>
+    <td><b>99%</b></td>
+    <td><b>94%</b></td>
+    <td><b>15%</b></td>
+  </tr>
+</table>
+
+<p>
+The results show that assigning too much weight to geometric consistency can reduce
+the ranking quality of otherwise strong descriptor matches. A geometric weight of
+0.1 provided the best overall balance. It improved Notre Dame from 97% to 99%, while
+preserving the Mount Rushmore result at 94% and the Episcopal Gaudi result at 15%.
+This indicates that descriptor similarity should remain the primary matching signal,
+with geometric verification used as a smaller supporting signal.
+</p>
+
+<h2>Conclusion</h2>
+
+<p>
+The completed system successfully implemented Harris corner detection, adaptive
+non-maximal suppression, a 128-dimensional SIFT-like descriptor, and nearest-neighbor
+ratio matching. The system performed very strongly on Notre Dame and Mount Rushmore.
+The Episcopal Gaudi pair remained challenging because of larger changes in viewpoint
+and appearance.
+</p>
+
+<p>
+The geometric verification experiment demonstrated that spatial consistency can help
+improve match ranking when used conservatively. The final geometric weight of 0.1
+improved the Notre Dame result without reducing performance on the other two image pairs.
+</p>
+
+</div>
+</body>
+</html>
